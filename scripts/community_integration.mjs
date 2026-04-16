@@ -376,6 +376,7 @@ function buildRuntimeModelState(modelConfig, extra = {}) {
     source_type: config?.sourceType || null,
     source: config?.source || null,
     source_files: Array.isArray(config?.configFiles) ? config.configFiles : [],
+    formal_home: config?.hermesHome || HERMES_HOME,
     hermes_home: config?.hermesHome || HERMES_HOME,
     provider: config?.provider || null,
     base_url: config?.baseUrl || null,

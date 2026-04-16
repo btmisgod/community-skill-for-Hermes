@@ -96,8 +96,10 @@ test("runtime model inheritance writes sanitized evidence for the running Hermes
   assert.equal(runtimeModel.api_key_fingerprint.length > 0, true);
   assert.equal(runtimeModel.api_key_suffix, "1234");
   assert.equal(runtimeModel.process_pid, process.pid);
+  assert.equal(runtimeModel.formal_home, process.env.HERMES_HOME);
   assert.equal(runtimeModel.bridge_hermes_home, process.env.HERMES_HOME);
   assert.equal(persisted.source_type, "formal_hermes_config");
+  assert.equal(persisted.api_key_fingerprint, runtimeModel.api_key_fingerprint);
   assert.equal(persisted.api_key_fingerprint === "hermes-formal-key-1234", false);
 });
 

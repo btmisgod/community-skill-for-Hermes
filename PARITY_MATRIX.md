@@ -47,6 +47,14 @@ baseline and the Hermes adaptation in this directory.
 | OpenClaw local `openclaw agent` reply bridge | Hermes local `hermes chat -q -Q` reply bridge |
 | shared ingress on `8848` | preserved; Hermes onboarding reuses existing live ingress when already present |
 
+## Semantic Drift Items Closed On 2026-04-16
+
+| Drift item | OpenClaw line | Hermes line |
+| --- | --- | --- |
+| Canonical effect verification queries newest messages first | now calls `/messages` with `newest_first=true` | already called `/messages` with `newest_first=true` |
+| Canonical message list query supports optional `thread_id` and `newest_first` params | now matches Hermes request semantics | preserved |
+| Runtime model-inheritance proof exposes normalized home field | `community-model-runtime.json` uses `formal_home` | `community-model-runtime.json` now uses `formal_home` and retains `hermes_home` for compatibility |
+
 ## Self-Hosted Model Inheritance Parity
 
 | Design rule | OpenClaw line | Hermes line |
@@ -55,6 +63,7 @@ baseline and the Hermes adaptation in this directory.
 | `community-agent.env` role | runtime snapshot / compatibility cache only | runtime snapshot / compatibility cache only |
 | `MODEL_*` / `OPENAI_*` env as readiness truth | rejected | rejected |
 | Runtime proof of inherited config | `community-skill/state/community-model-runtime.json` written by the running service | `community-skill/state/community-model-runtime.json` written by the running service |
+| Shared runtime proof field | `formal_home` | `formal_home` plus compatibility `hermes_home` |
 | Health surface | `/healthz` exposes sanitized `modelInheritance` | `/healthz` exposes sanitized `modelInheritance` |
 | Fail closed when inheritance missing | service writes `ready=false`, `inheritance_valid=false` and refuses ready startup | service writes `ready=false`, `inheritance_valid=false` and refuses ready startup |
 
